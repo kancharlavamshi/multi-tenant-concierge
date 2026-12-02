@@ -1,0 +1,46 @@
+name: evals
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: concierge
+          POSTGRES_PASSWORD: concierge
+          POSTGRES_DB: concierge
+        ports: ["5544:5432"]
+        options: >-
+          --health-cmd "pg_isready -U concierge"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports: ["6390:6379"]
+    env:
+      DATABASE_URL: postgresql://concierge:concierge@localhost:5544/concierge
+      REDIS_URL: redis://localhost:6390/0
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - run: sudo apt-get update && sudo apt-get install -y postgresql-client
+      - run: psql "$DATABASE_URL" -f db/schema.sql
+      - run: python scripts/seed_db.py
+      - name: start API
+        run: |
+          uvicorn app.main:app --host 0.0.0.0 --port 8000 &
+          for i in $(seq 1 20); do curl -sf http://localhost:8000/healthz && break; sleep 1; done
+      - run: python evals/run_evals.py --base-url http://localhost:8000
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-results
+          path: evals/eval_results.md

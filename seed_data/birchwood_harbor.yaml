@@ -1,0 +1,68 @@
+tenant_id: birchwood_harbor
+name: Birchwood Harbor Inn
+documents:
+  - title: Check-in and check-out
+    content: >
+      Check-in at Birchwood Harbor Inn is from 3:00 PM. Check-out is by
+      11:00 AM. Early check-in and late check-out can be requested at the
+      front desk and are granted subject to availability, with a $25 fee
+      for late check-out past 1:00 PM.
+  - title: Cancellation policy
+    content: >
+      Reservations at Birchwood Harbor Inn can be cancelled free of charge
+      up to 48 hours before arrival. Cancellations within 48 hours are
+      charged one night's rate. No-shows are charged the full stay.
+  - title: Pet policy
+    content: >
+      Birchwood Harbor Inn is pet-friendly. Dogs and cats under 40 lbs are
+      welcome in designated rooms for a $35 per-stay cleaning fee. Guests
+      must notify the front desk at booking. Pets cannot be left
+      unattended in rooms.
+  - title: Parking
+    content: >
+      Birchwood Harbor Inn offers free self-parking in the harbor-side lot
+      for all registered guests. Valet parking is not available. EV
+      charging is available at 2 stations near the main entrance, first
+      come first served.
+  - title: Breakfast
+    content: >
+      A complimentary continental breakfast is served in the Harbor Room
+      from 7:00 AM to 10:00 AM daily, included with every room rate.
+      Gluten-free and dairy-free options are available on request.
+  - title: Pool and fitness center
+    content: >
+      The rooftop pool at Birchwood Harbor Inn is open 7:00 AM to 9:00 PM.
+      The fitness center is open 24 hours with keycard access. The pool
+      is heated October through April.
+  - title: Wifi
+    content: >
+      Complimentary high-speed wifi is available throughout Birchwood
+      Harbor Inn. The network name is BirchwoodGuest, no password
+      required -- just accept the terms page.
+  - title: Accessibility
+    content: >
+      Birchwood Harbor Inn has 6 ADA-compliant rooms with roll-in showers
+      and grab bars, all on the ground floor. The main entrance, lobby,
+      and Harbor Room are step-free. An accessible van shuttle can be
+      requested with 2 hours notice.
+  - title: Local area
+    content: >
+      Birchwood Harbor Inn sits a 5-minute walk from Birchwood Harbor
+      Pier. The historic lighthouse district is a 10-minute walk, and the
+      inn can arrange a harbor cruise pickup directly from the dock.
+  - title: Loyalty program
+    content: >
+      Guests who book 3 or more stays at Birchwood Harbor Inn in a
+      calendar year receive a complimentary room upgrade on their next
+      stay, subject to availability. This program is specific to
+      Birchwood Harbor Inn and is not shared with other properties.
+rooms:
+  - room_type: Harbor View Queen
+    nightly_rate: 189.00
+    total_units: 12
+  - room_type: Lighthouse Suite
+    nightly_rate: 329.00
+    total_units: 4
+  - room_type: Standard Double
+    nightly_rate: 149.00
+    total_units: 18

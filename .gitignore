@@ -1,0 +1,31 @@
+# Secrets: never commit API keys (OpenAI etc.)
+.env
+.env*
+*.env
+!.env.example
+secrets*
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Generated eval output
+evals/eval_results.md
+evals/eval_results.json
+
+# OS / editor / logs
+*.log
+.DS_Store
+.claude/

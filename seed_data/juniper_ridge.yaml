@@ -1,0 +1,64 @@
+tenant_id: juniper_ridge
+name: Juniper Ridge Lodge
+documents:
+  - title: Check-in and check-out
+    content: >
+      Check-in at Juniper Ridge Lodge is from 4:00 PM. Check-out is by
+      10:30 AM. The lodge does not offer late check-out during peak ski
+      season (December through March).
+  - title: Cancellation policy
+    content: >
+      Juniper Ridge Lodge requires 7 days notice for a free cancellation
+      during peak season (December-March), and 72 hours notice the rest
+      of the year. Cancellations inside the window forfeit a 50% deposit.
+  - title: Pet policy
+    content: >
+      Juniper Ridge Lodge does not accept pets of any kind, including
+      service animals requiring special accommodation beyond ADA minimums
+      -- guests should contact the lodge directly to discuss specific
+      accessibility needs.
+  - title: Parking
+    content: >
+      Juniper Ridge Lodge provides free heated-garage parking for all
+      guests, with ski/snowboard storage lockers adjacent to each space.
+      Valet is offered during peak season for a $15/night fee.
+  - title: Breakfast
+    content: >
+      Juniper Ridge Lodge serves a hot buffet breakfast in the Ridge Hall
+      from 6:30 AM to 10:00 AM, included with every room rate. A packed
+      trail breakfast is available on request for early ski departures.
+  - title: Pool and spa
+    content: >
+      Juniper Ridge Lodge has an indoor-outdoor heated pool open year
+      round, 6:00 AM to 10:00 PM, plus a full spa with sauna and
+      treatment rooms bookable at the front desk.
+  - title: Wifi
+    content: >
+      Complimentary wifi is available throughout Juniper Ridge Lodge.
+      The network name is JuniperRidgeGuest; the password is printed on
+      the guest room key card sleeve.
+  - title: Accessibility
+    content: >
+      Juniper Ridge Lodge has 4 ADA-compliant rooms with roll-in showers,
+      located on the ground and second floors (elevator access). The
+      main lodge, Ridge Hall, and spa are step-free.
+  - title: Local area
+    content: >
+      Juniper Ridge Lodge sits at the base of the Juniper Ridge ski
+      lifts, a 2-minute walk from the main gondola. The lodge runs a free
+      shuttle to the village center every 30 minutes in winter.
+  - title: Loyalty program
+    content: >
+      Juniper Ridge Lodge's "Powder Club" gives guests a free lift-ticket
+      voucher after their 4th stay in a season. This program is specific
+      to Juniper Ridge Lodge and is not shared with other properties.
+rooms:
+  - room_type: Slopeside King
+    nightly_rate: 259.00
+    total_units: 10
+  - room_type: Family Suite
+    nightly_rate: 389.00
+    total_units: 6
+  - room_type: Standard Twin
+    nightly_rate: 199.00
+    total_units: 14

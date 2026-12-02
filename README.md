@@ -11,10 +11,23 @@ prompt.
 
 [![evals](https://github.com/kancharlavamshi/multi-tenant-concierge/actions/workflows/evals.yml/badge.svg)](https://github.com/kancharlavamshi/multi-tenant-concierge/actions/workflows/evals.yml)
 
-**Live demo:** https://kancharlavamshi.github.io/multi-tenant-concierge/
-(static GitHub Pages build: the chat uses scripted replies built from the hotels' real
-knowledge base, and the dashboard and traces show fictional sample data. Run it locally
-for the real AI agents.)
+<p align="center">
+  <a href="https://kancharlavamshi.github.io/multi-tenant-concierge/">
+    <img src="docs/demo.gif" alt="Live demo: landing page, guest chat with a booking and a blocked cross-hotel question, and the ops dashboard" width="100%">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://kancharlavamshi.github.io/multi-tenant-concierge/"><b>▶ Try the live demo</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://kancharlavamshi.github.io/multi-tenant-concierge/chat/">Chat with a hotel</a>
+  &nbsp;·&nbsp;
+  <a href="https://kancharlavamshi.github.io/multi-tenant-concierge/admin/">Ops dashboard</a>
+</p>
+
+<sub>The live demo is a static GitHub Pages build: chat replies are scripted from the hotels'
+real knowledge base, and the dashboard and traces show fictional sample data.
+Run it locally for the real AI agents.</sub>
 
 ## What is this?
 

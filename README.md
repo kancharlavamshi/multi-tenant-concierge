@@ -11,6 +11,11 @@ prompt.
 
 [![evals](https://github.com/kancharlavamshi/multi-tenant-concierge/actions/workflows/evals.yml/badge.svg)](https://github.com/kancharlavamshi/multi-tenant-concierge/actions/workflows/evals.yml)
 
+**Live demo:** https://kancharlavamshi.github.io/multi-tenant-concierge/
+(static GitHub Pages build: the chat uses scripted replies built from the hotels' real
+knowledge base, and the dashboard and traces show fictional sample data. Run it locally
+for the real AI agents.)
+
 ## What is this?
 
 Multi-Tenant Concierge is an AI guest assistant that many hotels can share safely.

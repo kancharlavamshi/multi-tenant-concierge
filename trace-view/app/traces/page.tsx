@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Icon from "../components/Icon";
 import { TENANT_LABELS, tenantClass } from "../lib/tenants";
+import { DEMO, DEMO_SESSIONS } from "../lib/demo";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE || "http://localhost:8000";
 
@@ -25,6 +26,7 @@ function timeAgo(iso: string): string {
 }
 
 async function getSessions(): Promise<SessionRow[] | null> {
+  if (DEMO) return DEMO_SESSIONS;
   try {
     const res = await fetch(`${API_BASE}/api/traces`, { cache: "no-store", signal: AbortSignal.timeout(8000) });
     if (!res.ok) return null;

@@ -1,6 +1,7 @@
 import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import NavLinks from "./NavLinks";
+import { DEMO } from "./lib/demo";
 
 const display = Fraunces({ subsets: ["latin"], variable: "--font-display", axes: ["opsz", "SOFT"] });
 const sans = Inter({ subsets: ["latin"], variable: "--font-sans" });
@@ -17,6 +18,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <NavLinks />
         {children}
+        {DEMO && (
+          <a className="demo-pill" href="https://github.com/kancharlavamshi/multi-tenant-concierge" target="_blank" rel="noreferrer">
+            <span className="demo-pill-dot" /> Live demo · scripted replies &amp; sample data · <u>run the real AI</u>
+          </a>
+        )}
       </body>
     </html>
   );

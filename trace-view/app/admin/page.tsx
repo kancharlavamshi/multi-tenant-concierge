@@ -6,6 +6,7 @@ import { RouteChart, LatencyChart, ActivityChart } from "./Charts";
 import Icon from "../components/Icon";
 import { CountUp } from "../components/Motion";
 import { TENANT_LABELS } from "../lib/tenants";
+import { DEMO, DEMO_BOOKINGS, DEMO_LEADS, demoStats } from "../lib/demo";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE || "http://localhost:8000";
 
@@ -55,6 +56,20 @@ export default function AdminPage() {
     let cancelled = false;
     setLoading(true);
     setFailed(false);
+    if (DEMO) {
+      // Static demo build: fictional sample data, no API.
+      const t = setTimeout(() => {
+        if (cancelled) return;
+        setStats(demoStats(hours));
+        setLeads(DEMO_LEADS);
+        setBookings(DEMO_BOOKINGS);
+        setLoading(false);
+      }, 350);
+      return () => {
+        cancelled = true;
+        clearTimeout(t);
+      };
+    }
     Promise.all([
       fetch(`${API_BASE}/api/admin/stats?since_hours=${hours}`, { signal: AbortSignal.timeout(10000) }).then((r) => r.json()),
       fetch(`${API_BASE}/api/admin/leads`, { signal: AbortSignal.timeout(10000) }).then((r) => r.json()),

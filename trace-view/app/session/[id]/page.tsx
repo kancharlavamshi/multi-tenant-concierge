@@ -1,4 +1,10 @@
 import Link from "next/link";
+import { DEMO, DEMO_SESSIONS, demoEvents } from "../../lib/demo";
+
+// Static export (GitHub Pages) needs every session page listed up front.
+export async function generateStaticParams() {
+  return DEMO ? DEMO_SESSIONS.map((s) => ({ id: s.session_id })) : [];
+}
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE || "http://localhost:8000";
 
@@ -39,6 +45,7 @@ function nodeClass(node: string) {
 }
 
 async function getEvents(sessionId: string): Promise<TraceEvent[]> {
+  if (DEMO) return demoEvents(sessionId);
   const res = await fetch(`${API_BASE}/api/traces/${sessionId}`, { cache: "no-store", signal: AbortSignal.timeout(8000) });
   if (!res.ok) return [];
   const data = await res.json();
@@ -46,6 +53,7 @@ async function getEvents(sessionId: string): Promise<TraceEvent[]> {
 }
 
 async function getSessionMeta(sessionId: string) {
+  if (DEMO) return DEMO_SESSIONS.find((s) => s.session_id === sessionId) ?? null;
   const res = await fetch(`${API_BASE}/api/traces`, { cache: "no-store", signal: AbortSignal.timeout(8000) });
   if (!res.ok) return null;
   const data = await res.json();

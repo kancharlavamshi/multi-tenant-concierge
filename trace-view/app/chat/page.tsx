@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import HotelArt from "../components/HotelArt";
 import Icon from "../components/Icon";
 import { ROUTE_META, TENANTS, getTenant, type Tenant } from "../lib/tenants";
+import { DEMO, demoChat } from "../lib/demo";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE || "http://localhost:8000";
 
@@ -79,7 +80,7 @@ export default function ChatPage() {
     setError(null);
 
     try {
-      const res = await fetch(`${API_BASE}/api/chat`, {
+      const res = DEMO ? null : await fetch(`${API_BASE}/api/chat`, {
         method: "POST",
         signal: AbortSignal.timeout(60000),
         headers: { "content-type": "application/json" },
@@ -89,7 +90,9 @@ export default function ChatPage() {
           session_id: sessionId ?? undefined,
         }),
       });
-      const data = await res.json();
+      const data = DEMO
+        ? await demoChat(tenant.id, trimmed, sessionId)
+        : await res!.json();
       if (!data.ok) {
         setError(data.reason || "The concierge couldn't process that.");
         return;

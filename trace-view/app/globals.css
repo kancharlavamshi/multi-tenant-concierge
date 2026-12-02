@@ -847,7 +847,8 @@ a.feature:hover .feature-link svg { transform: translateX(3px); }
 .demo-pill:hover { background: rgba(20, 22, 30, 0.96); }
 .demo-pill u { text-decoration-color: rgba(245, 239, 227, 0.5); text-underline-offset: 3px; }
 .demo-pill-dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.25); }
-.chat-page ~ .demo-pill { bottom: auto; top: 76px; }
+.chat-page ~ .demo-pill { bottom: auto; top: 14px; z-index: 120; background: rgba(255, 255, 255, 0.1); box-shadow: none; }
+@media (max-width: 960px) { .chat-page ~ .demo-pill { display: none; } }
 @media (max-width: 640px) { .demo-pill { font-size: 11px; padding: 7px 11px; max-width: calc(100vw - 24px); } }
 
 @media (prefers-reduced-motion: reduce) {

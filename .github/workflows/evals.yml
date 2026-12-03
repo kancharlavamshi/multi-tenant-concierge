@@ -1,8 +1,9 @@
 name: evals
 
+# Manual only: runs when started from the repo's Actions tab (Run workflow).
+# Needs an OPENAI_API_KEY repository secret; each run uses OpenAI credits.
 on:
-  push:
-  pull_request:
+  workflow_dispatch:
 
 jobs:
   eval:

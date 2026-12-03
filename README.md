@@ -9,8 +9,6 @@ subagent, with the hotel (tenant) boundary enforced as a hard filter at the
 database and routing layer -- not just requested of the model via a system
 prompt.
 
-[![evals](https://github.com/kancharlavamshi/multi-tenant-concierge/actions/workflows/evals.yml/badge.svg)](https://github.com/kancharlavamshi/multi-tenant-concierge/actions/workflows/evals.yml)
-
 <p align="center">
   <a href="https://kancharlavamshi.github.io/multi-tenant-concierge/">
     <img src="docs/demo.gif" alt="Live demo: landing page, guest chat with a booking and a blocked cross-hotel question, and the ops dashboard" width="100%">
